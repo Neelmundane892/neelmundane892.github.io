@@ -1,6 +1,6 @@
 # 채린's AI 오피스 ☁️🚀
 
-버즈 · 우디 · 포키 3인 연합 지휘 데스크 — 이채린 님의 업무·일정·한도 상태를 한 화면에서 보는 대회의실입니다.
+버즈 · 우디 · 제시 3인 연합 지휘 데스크 — 이채린 님의 업무·일정·한도 상태를 한 화면에서 보는 대회의실입니다.
 
 - 주소: https://leechaelin-office.github.io/
 - 성격: **공개 페이지**입니다. 주소·연락처·계좌/카드 번호·주민번호·상세 진료 내용은 올리지 않습니다. 업무·일정·재고·한도 요약만 담습니다.
@@ -12,7 +12,7 @@ index.html          화면 뼈대 (거의 고정)
 style.css           토이스토리 앤디의 방 테마
 app.js              data/status.json을 읽어 화면 전체를 그림
 data/status.json    ← 평소에 고치는 곳은 여기 하나
-assets/             room.jpg (무대 배경), buzz.png, woody-cut.png, forky.png, woody-head.png, buzz-head.png (헤더 아바타)
+assets/             room.jpg (무대 배경), buzz.png, woody.png, jessie.png, woody-head.png, buzz-head.png (헤더 아바타)
 ```
 
 ## 현황 갱신하는 법
@@ -34,7 +34,7 @@ JSON은 쉼표와 따옴표만 정확하면 되고, 저장 후 새로고침 버�
 
 - 무대 배경: Toy Story — Andy's Room (virtualbackgrounds.site 배포본, © Disney/Pixar)
 - 버즈: PNG All `Buzz-Lightyear-PNG-Images.png`
-- 우디: kindpng `103-1032198_woody-toy-story-characters-hd-png-download.png`
-- 포키: PNG All `Forky-PNG-Images-HD.png`
+- 우디: PNG All `Toy-Story-Movie-PNG-Clipart.png` (1600×2716 → 691×1400로 축소)
+- 제시: PNG All `Toy-Story-Barbie-Fashion-Outfit-PNG.png` (1000×1645 → 715×1400로 축소)
 
 개인 감상용 페이지이며 상업적 이용은 하지 않습니다.

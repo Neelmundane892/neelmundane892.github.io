@@ -110,7 +110,7 @@ h1,h2,h3{margin:0;line-height:1.25}
 .actor{position:absolute;bottom:8%;width:auto;filter:drop-shadow(0 10px 9px rgba(60,40,20,.32));pointer-events:none;user-select:none}
 .actor--woody{left:6%;height:52%}
 .actor--buzz{left:36%;height:47%;z-index:2}
-.actor--forky{left:66%;height:31%}
+.actor--jessie{left:65%;height:50%}
 .stage-inner::after{ /* 바닥 그림자 */
   content:"";position:absolute;left:2%;right:2%;bottom:5%;height:9%;
   background:radial-gradient(ellipse at 50% 50%,rgba(70,45,20,.22),rgba(70,45,20,0) 70%);
@@ -130,8 +130,8 @@ h1,h2,h3{margin:0;line-height:1.25}
 }
 .sp--woody{left:1.5%;top:10%;max-width:33%}
 .sp--buzz{left:33.5%;top:1.5%;max-width:33%}
-.sp--forky{right:1.5%;top:19%;max-width:33%}
-.sp--forky::after{left:auto;right:13px}
+.sp--jessie{right:1.5%;top:17%;max-width:33%}
+.sp--jessie::after{left:auto;right:13px}
 
 .tags{position:absolute;left:0;right:0;bottom:2.5%;display:flex;justify-content:center;gap:5px;padding:0 6px;flex-wrap:nowrap}
 .tag{
