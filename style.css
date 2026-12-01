@@ -342,6 +342,27 @@ body.stage-big .stage{flex:1 1 auto;aspect-ratio:auto;min-height:0}
 .modal-card b{font-size:12.4px}
 .modal-card p{margin:2px 0 0;font-size:11px;color:var(--muted);line-height:1.45}
 
+/* ---------- 멤버 상세 모달 ---------- */
+.md-head{display:flex;gap:11px;align-items:center;background:linear-gradient(180deg,#fff9ec,#fff2d9);border:1.5px solid var(--line2);border-radius:15px;padding:11px 12px}
+.md-thumb{width:54px;height:54px;flex:0 0 54px;border-radius:15px;background:radial-gradient(circle at 50% 25%,#fff3d0,#f5e2b3);border:2px solid #e9ce93;display:grid;place-items:center;overflow:hidden}
+.md-thumb img{height:48px;width:auto;object-fit:contain}
+.md-who{min-width:0}
+.md-name{font-size:14px;font-weight:900;display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:#3b2f24}
+.md-sub{font-size:10.8px;color:var(--muted);font-weight:700;margin-top:2px}
+.md-live{font-size:10.8px;font-weight:800;color:#33794c;margin-top:3px}
+.md-live.off{color:var(--muted2)}
+.md-bubble{margin-top:10px;background:#fff;border:1.5px solid #e8d5ae;border-radius:13px;padding:9px 11px;font-size:12px;font-weight:800;color:#3f3323;line-height:1.45}
+.md-h{font-size:11.2px;font-weight:900;color:#8a7047;letter-spacing:.03em;margin:14px 0 6px}
+.md-role{margin:0;font-size:11.8px;line-height:1.55;color:#4d3d2a}
+.md-notes{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.md-notes li{display:flex;gap:8px;align-items:flex-start;font-size:11.8px;line-height:1.45;color:#4d3d2a;background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 9px}
+.md-time{flex:0 0 40px;font-weight:900;color:#a5813f;font-size:10.8px}
+.md-list{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.md-list li{font-size:11.8px;line-height:1.5;color:#4d3d2a;padding-left:12px;position:relative}
+.md-list li::before{content:"·";position:absolute;left:3px;font-weight:900;color:#c39a52}
+.member{cursor:pointer;transition:border-color .15s ease,box-shadow .15s ease}
+.member:hover{border-color:#e2c489;box-shadow:0 3px 0 #efdfbe,0 6px 16px rgba(160,130,80,.14)}
+
 /* ---------- 대장님 모드 (요약) ---------- */
 body.boss-mode .k-note,
 body.boss-mode .stage-note,
