@@ -1,0 +1,251 @@
+/* 채린's AI 오피스 — data/status.json 하나로 화면 전체를 그립니다. */
+(function () {
+  "use strict";
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  function esc(v) {
+    return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function tone(v) {
+    return v === "warn" || v === "bad" || v === "good" ? "tone-" + v : "";
+  }
+  function mark(state) {
+    if (state === "done") return { cls: "done", ch: "✔" };
+    if (state === "wait") return { cls: "wait", ch: "⏳" };
+    return { cls: "next", ch: "→" };
+  }
+
+  /* ---------- 솔방울 가랜드 ---------- */
+  var GARLAND = ["#e2574c", "#f2b53c", "#3f9e5a", "#4b9ad6", "#8d6cc4", "#e99b2e", "#d95f8a", "#2fa39a"];
+  function drawGarland() {
+    var box = $("#garland");
+    if (!box) return;
+    var html = "";
+    for (var i = 0; i < 26; i++) html += '<i style="background:' + GARLAND[i % GARLAND.length] + '"></i>';
+    box.innerHTML = html;
+  }
+
+  /* ---------- 렌더 ---------- */
+  function render(data) {
+    var m = data.meta || {};
+
+    $("#roomTitle").innerHTML = esc(m.roomTitle || "채린's AI 오피스") +
+      (m.roomEmoji ? ' <span class="ttl-emoji">' + esc(m.roomEmoji) + "</span>" : "");
+    $("#roomSub").textContent = (m.subtitle ? m.subtitle + " · " : "") + (m.ownerLine || "");
+    document.title = (m.roomTitle || "채린's AI 오피스") + " — 대회의실";
+
+    var online = (data.members || []).filter(function (x) { return x.online !== false; }).length;
+    var total = (data.members || []).length;
+    var op = $("#onlinePill");
+    op.innerHTML = '<i class="dot"></i><span>' + online + "/" + total + " 온라인</span>";
+    op.className = "pill " + (online === total ? "pill--ok" : "");
+
+    $("#syncMode").textContent = m.syncMode || "—";
+    $("#syncAt").textContent = m.lastUpdatedAt || m.lastUpdated || "—";
+    $("#syncNext").textContent = (m.syncNote ? m.syncNote + "  ·  " : "") + (m.nextUpdate || "");
+    $("#footAt").textContent = m.lastUpdatedAt || m.lastUpdated || "—";
+    $("#privacyNote").textContent = m.privacyNote || "";
+
+    var note = $("#stageNote");
+    if (note) note.textContent = "무대의 말풍선은 각 피클의 최신 한 줄 상태입니다. " + (m.syncNote ? "정기 확인: " + m.syncNote : "");
+
+    /* KPI */
+    $("#kpiGrid").innerHTML = (data.kpis || []).map(function (k) {
+      return '<div class="kpi ' + tone(k.tone) + '">' +
+        '<div class="k-label">' + esc(k.icon || "") + " " + esc(k.label || "") + "</div>" +
+        '<div class="k-value">' + esc(k.value || "") + "</div>" +
+        '<div class="k-note">' + esc(k.note || "") + "</div></div>";
+    }).join("");
+
+    /* 진행 안건 */
+    $("#projectList").innerHTML = (data.projects || []).map(function (p) {
+      var steps = (p.steps || []).map(function (s) {
+        var st = s.state || "next";
+        return '<span class="step ' + st + '">' + (st === "done" ? "✔ " : st === "wait" ? "⏳ " : "→ ") + esc(s.text) + "</span>";
+      }).join("");
+      var pct = Math.max(0, Math.min(100, Number(p.progress || 0)));
+      return '<article class="proj">' +
+        '<div class="proj-top"><h4>' + esc(p.icon || "") + " " + esc(p.title) + "</h4>" +
+        '<span class="badge ' + esc(p.tone || "blue") + '">' + esc(p.badge || "") + "</span></div>" +
+        '<p class="proj-sum">' + esc(p.summary) + "</p>" +
+        '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
+        (steps ? '<div class="steps">' + steps + "</div>" : "") +
+        (p.note ? '<p class="note">' + esc(p.note) + "</p>" : "") +
+        "</article>";
+    }).join("");
+
+    /* 멤버 */
+    $("#memberList").innerHTML = (data.members || []).map(function (x) {
+      var lim = x.limit || {};
+      var pct = Math.max(0, Math.min(100, Number(lim.percent || 0)));
+      var chips = (x.routines || []).map(function (r) { return '<span class="chip-s">' + esc(r) + "</span>"; }).join("");
+      return '<article class="member">' +
+        '<div class="m-top">' +
+          '<div class="m-thumb"><img src="' + esc(x.image) + '" alt="' + esc(x.name) + '"></div>' +
+          '<div><div class="m-name">' + esc(x.emoji || "") + " " + esc(x.name) +
+            ' <span class="m-badge">' + esc(x.badge || x.device || "") + "</span></div>" +
+            '<div class="m-handle">' + esc(x.handle || "") + " · " + esc(x.device || "") + "</div></div>" +
+        "</div>" +
+        '<p class="m-role">' + esc(x.role) + "</p>" +
+        '<div class="m-status">' + esc(x.bubble) + "</div>" +
+        (lim.percent != null ?
+          '<div class="m-limit ' + tone(lim.tone) + '">' +
+            '<div class="m-limit-row"><span>일일 한도 · ' + esc(lim.level || "") + "</span><span>" + pct + "% 사용</span></div>" +
+            '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
+            (lim.note ? '<div class="k-note">' + esc(lim.note) + "</div>" : "") +
+          "</div>" : "") +
+        (chips ? '<div class="chips">' + chips + "</div>" : "") +
+        "</article>";
+    }).join("");
+
+    /* 말풍선 & 태그 */
+    (data.members || []).forEach(function (x) {
+      var sp = $('.speech[data-who="' + x.id + '"] span');
+      if (sp) sp.textContent = x.bubble || "";
+      var tg = $('.tag[data-who="' + x.id + '"]');
+      if (tg) tg.innerHTML = esc(x.emoji || "") + " " + esc(x.name) + " <em>" + esc(x.handle || "") + "</em>";
+      var actor = $(".actor--" + x.id);
+      if (actor) { actor.alt = x.name || ""; if (x.image) actor.src = x.image; }
+    });
+
+    /* 피드 */
+    $("#feedList").innerHTML = (data.feed || []).map(function (f) {
+      return '<li><span class="f-time">' + esc(f.time) + "</span>" +
+        '<span class="f-body"><span class="f-who">' + esc(f.icon || "") + " " + esc(f.who) + "</span>" + esc(f.text) + "</span></li>";
+    }).join("");
+
+    /* 지휘실 */
+    $("#deskList").innerHTML = (data.members || []).map(function (x) {
+      var tasks = (x.tasks || []).map(function (t) {
+        var mk = mark(t.state);
+        return '<li class="' + mk.cls + '"><span class="st">' + mk.ch + "</span><span>" + esc(t.text) + "</span></li>";
+      }).join("");
+      return '<article class="desk-card">' +
+        '<div class="desk-head"><img src="' + esc(x.image) + '" alt=""><h4>' + esc(x.emoji || "") + " " + esc(x.name) + "</h4>" +
+        '<span class="m-handle">' + esc(x.handle || "") + " · " + esc(x.device || "") + "</span></div>" +
+        '<p class="m-role">' + esc(x.role) + "</p>" +
+        '<ul class="tasklist">' + tasks + "</ul></article>";
+    }).join("");
+
+    /* 스케줄 */
+    $("#schedList").innerHTML = (data.schedule || []).map(function (s) {
+      var kind = s.kind === "오늘" ? "today" : s.kind === "기한" ? "dead" : "";
+      return '<li><span class="s-time">' + esc(s.time) + "</span>" +
+        '<span class="s-what">' + esc(s.what) + '<span class="s-who">' + esc(s.who) + "</span></span>" +
+        '<span class="s-kind ' + kind + '">' + esc(s.kind || "정기") + "</span></li>";
+    }).join("");
+
+    /* 체크리스트 */
+    var checks = [];
+    (data.members || []).forEach(function (x) {
+      (x.tasks || []).forEach(function (t) { checks.push({ who: x.name, text: t.text, state: t.state }); });
+    });
+    $("#checkList").innerHTML = checks.map(function (c) {
+      var mk = mark(c.state);
+      return '<li class="' + mk.cls + '"><span class="ck">' + mk.ch + "</span><span>" + esc(c.text) +
+        "<small>" + esc(c.who) + "</small></span></li>";
+    }).join("");
+
+    /* 인계 규칙 */
+    var h = data.handoff || {};
+    $("#handoffTrigger").textContent = "🚨 발동 조건 — " + (h.trigger || "");
+    $("#handoffRule").textContent = h.rule || "";
+    $("#handoffTemplate").innerHTML = (h.template || []).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("");
+    $("#handoffNotes").innerHTML = (h.notes || []).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("");
+
+    /* 접속 안내 모달 */
+    $("#modalBody").innerHTML = (data.members || []).map(function (x) {
+      return '<div class="modal-card"><img src="' + esc(x.image) + '" alt="">' +
+        "<div><b>" + esc(x.emoji || "") + " " + esc(x.name) + "</b> " + esc(x.handle || "") +
+        "<p>" + esc(x.device || "") + " · " + esc(x.badge || "") + "</p>" +
+        "<p>" + esc(x.role || "") + "</p></div></div>";
+    }).join("");
+  }
+
+  /* ---------- 데이터 ---------- */
+  var state = { data: null };
+
+  function load(bust) {
+    var url = "data/status.json" + (bust ? "?v=" + Date.now() : "");
+    return fetch(url, { cache: bust ? "no-store" : "default" })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) { state.data = d; render(d); return d; })
+      .catch(function (e) {
+        if (state.data) return state.data;
+        $("#syncMode").textContent = "데이터를 불러오지 못했어요";
+        $("#syncAt").textContent = "data/status.json 확인 필요";
+        $("#syncNext").textContent = "같은 폴더의 data/status.json 파일이 있는지 확인해 주세요. (" + e.message + ")";
+      });
+  }
+
+  /* ---------- 상호작용 ---------- */
+  function initUI() {
+    drawGarland();
+
+    $("#tabs").addEventListener("click", function (e) {
+      var b = e.target.closest(".tab"); if (!b) return;
+      $$(".tab").forEach(function (t) { t.classList.toggle("is-on", t === b); });
+      $$(".panel").forEach(function (p) { p.classList.toggle("is-on", p.id === "panel-" + b.dataset.tab); });
+    });
+
+    var card = $("#stageCard"), toggle = $("#stageToggle");
+    toggle.addEventListener("click", function () {
+      var col = card.classList.toggle("is-collapsed");
+      toggle.textContent = col ? "⌄ 무대 열기" : "⌃ 무대 접기";
+    });
+
+    var wide = $("#stageWide");
+    function setBig(on) {
+      document.body.classList.toggle("stage-big", on);
+      wide.textContent = on ? "✕ 크게 보기 닫기" : "🔍 대회의장 크게 보기";
+      $("#stageToggle").style.visibility = on ? "hidden" : "";
+    }
+    wide.addEventListener("click", function () { setBig(!document.body.classList.contains("stage-big")); });
+    $("#bigStageBtn").addEventListener("click", function () {
+      if (card.classList.contains("is-collapsed")) { card.classList.remove("is-collapsed"); toggle.textContent = "⌃ 무대 접기"; }
+      card.scrollIntoView({ behavior: "smooth", block: "start" });
+      setBig(true);
+    });
+
+    var boss = $("#bossBtn");
+    boss.addEventListener("click", function () {
+      var on = document.body.classList.toggle("boss-mode");
+      boss.classList.toggle("is-on", on);
+      boss.textContent = on ? "👑 대장님 모드 ON" : "👑 대장님 모드";
+      if (on) window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    $("#ruleBtn").addEventListener("click", function () {
+      $("#handoff").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    var modal = $("#modal");
+    $("#membersBtn").addEventListener("click", function () { modal.hidden = false; });
+    $("#modalClose").addEventListener("click", function () { modal.hidden = true; });
+    modal.addEventListener("click", function (e) { if (e.target === modal) modal.hidden = true; });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      modal.hidden = true;
+      if (document.body.classList.contains("stage-big")) setBig(false);
+    });
+
+    $("#refreshBtn").addEventListener("click", function () {
+      var b = this; var old = b.textContent;
+      b.textContent = "⏳ 갱신 중";
+      load(true).then(function () {
+        b.textContent = "✅ 최신";
+        setTimeout(function () { b.textContent = old; }, 1200);
+      });
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    initUI();
+    load(false);
+  });
+})();

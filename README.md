@@ -1,0 +1,40 @@
+# 채린's AI 오피스 ☁️🚀
+
+버즈 · 우디 · 포키 3인 연합 지휘 데스크 — 이채린 님의 업무·일정·한도 상태를 한 화면에서 보는 대회의실입니다.
+
+- 주소: https://leechaelin-office.github.io/
+- 성격: **공개 페이지**입니다. 주소·연락처·계좌/카드 번호·주민번호·상세 진료 내용은 올리지 않습니다. 업무·일정·재고·한도 요약만 담습니다.
+
+## 구조
+
+```
+index.html          화면 뼈대 (거의 고정)
+style.css           토이스토리 앤디의 방 테마
+app.js              data/status.json을 읽어 화면 전체를 그림
+data/status.json    ← 평소에 고치는 곳은 여기 하나
+assets/             room.jpg (무대 배경), buzz.png, woody.png, forky.png
+```
+
+## 현황 갱신하는 법
+
+1. `data/status.json`을 연다.
+2. 아래 항목을 고친다.
+   - `meta.lastUpdated`, `meta.lastUpdatedAt`, `meta.nextUpdate` — 갱신 시각·다음 확인
+   - `members[].bubble` — 무대 말풍선 한 줄 상태
+   - `members[].limit` — 일일 한도 (`level`, `percent`, `tone`) · `tone`은 `good` / `warn` / `bad`
+   - `members[].tasks` — 지휘실·체크리스트에 그대로 나옴 (`state`: `done` / `wait` / `next`)
+   - `projects[]` — 주요 안건 카드 (`progress` 0~100, `steps[].state`)
+   - `feed[]` — 오늘의 보고 타임라인 (최신이 위)
+   - `schedule[]` — 자동 스케줄 (`kind`: `정기` / `오늘` / `기한`)
+3. 저장 → `git add -A && git commit -m "현황 갱신" && git push` → 1~2분 뒤 사이트에 반영.
+
+JSON은 쉼표와 따옴표만 정확하면 되고, 저장 후 새로고침 버튼(🔄)으로 최신 파일을 다시 읽습니다.
+
+## 확인한 외부 이미지 출처 (비상업 개인용)
+
+- 무대 배경: Toy Story — Andy's Room (virtualbackgrounds.site 배포본, © Disney/Pixar)
+- 버즈: PNG All `Buzz-Lightyear-PNG-Images.png`
+- 우디: kindpng `103-1032198_woody-toy-story-characters-hd-png-download.png`
+- 포키: PNG All `Forky-PNG-Images-HD.png`
+
+개인 감상용 페이지이며 상업적 이용은 하지 않습니다.
