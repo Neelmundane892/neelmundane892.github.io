@@ -198,6 +198,19 @@
       toggle.textContent = col ? "⌄ 무대 열기" : "⌃ 무대 접기";
     });
 
+    /* 캐릭터·말풍선·이름표를 탭하면 통통 튀기 */
+    var stageEl = $("#stage");
+    if (stageEl) {
+      stageEl.addEventListener("click", function (e) {
+        var t = e.target.closest("[data-who]"); if (!t) return;
+        var actor = $(".actor--" + t.getAttribute("data-who")); if (!actor) return;
+        actor.classList.remove("is-pop");
+        void actor.offsetWidth;              /* 애니메이션 재시작 */
+        actor.classList.add("is-pop");
+        clearTimeout(actor._popT);
+        actor._popT = setTimeout(function () { actor.classList.remove("is-pop"); }, 680);
+      });
+    }
     var wide = $("#stageWide");
     function setBig(on) {
       document.body.classList.toggle("stage-big", on);
