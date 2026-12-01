@@ -215,7 +215,9 @@
     boss.addEventListener("click", function () {
       var on = document.body.classList.toggle("boss-mode");
       boss.classList.toggle("is-on", on);
-      boss.textContent = on ? "👑 대장님 모드 ON" : "👑 대장님 모드";
+      boss.innerHTML = on
+        ? '👑 <span class="lbl-lg">대장님 모드 ON</span><span class="lbl-sm">ON</span>'
+        : '👑 <span class="lbl-lg">대장님 모드</span><span class="lbl-sm">대장님</span>';
       if (on) window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
