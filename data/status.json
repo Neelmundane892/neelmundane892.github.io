@@ -65,7 +65,7 @@
       "badge": "백업·인계 담당",
       "role": "대기 및 한도 임박 시 1차 백업 인계 담당 (기존 정기 루틴 중복 실행 없음) · 대시보드/긴급 작업 지원",
       "bubble": "백업·인계 대기 중 (기본 설정·연동 모두 완료!)",
-      "image": "assets/jessie.png",
+      "image": "assets/jessie.png?v=2",
       "online": true,
       "limit": { "level": "여유", "percent": 20, "tone": "good", "note": "정기 루틴 미실행으로 여유" },
       "routines": ["백업 대기", "긴급 작업 인계", "대시보드 지원"],
