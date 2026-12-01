@@ -170,8 +170,8 @@
   var state = { data: null };
 
   function load(bust) {
-    var url = "data/status.json" + (bust ? "?v=" + Date.now() : "");
-    return fetch(url, { cache: bust ? "no-store" : "default" })
+    var url = "data/status.json?v=" + Date.now();
+    return fetch(url, { cache: "no-store" })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (d) { state.data = d; render(d); return d; })
       .catch(function (e) {
