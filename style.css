@@ -310,7 +310,7 @@ body.boss-mode .k-value{font-size:22px}
   .tag{font-size:11px;padding:3px 10px}
   .tag em{font-size:9.8px}
   .members{grid-template-columns:1fr}
-  .btn{flex:0 1 auto}
+  .btn{flex:0 0 auto}
   .feed .f-body{font-size:12.4px}
 }
 @media (max-width:520px){
