@@ -46,7 +46,7 @@
       "badge": "아침 루틴 담당",
       "role": "아침 정기 루틴(날씨 · 쿠팡 쿠폰/리뷰 · 네이버페이 포인트 · 아티잔 팬츠 블랙 재입고) + 이벤트 확인 · 여행/쇼핑 탐색 정리",
       "bubble": "아침 루틴·메일 완료! 저녁 8시 이벤트 확인 대기 중!",
-      "image": "assets/woody.png",
+      "image": "assets/woody-cut.png",
       "online": true,
       "limit": { "level": "여유", "percent": 35, "tone": "good", "note": "한도 임박 없음" },
       "routines": ["날씨·미세먼지", "쿠팡 쿠폰/리뷰", "네이버페이 포인트", "아티잔 재입고", "여행·쇼핑 탐색"],

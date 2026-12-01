@@ -12,7 +12,7 @@ index.html          화면 뼈대 (거의 고정)
 style.css           토이스토리 앤디의 방 테마
 app.js              data/status.json을 읽어 화면 전체를 그림
 data/status.json    ← 평소에 고치는 곳은 여기 하나
-assets/             room.jpg (무대 배경), buzz.png, woody.png, forky.png
+assets/             room.jpg (무대 배경), buzz.png, woody-cut.png, forky.png, woody-head.png
 ```
 
 ## 현황 갱신하는 법
